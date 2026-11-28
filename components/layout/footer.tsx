@@ -65,9 +65,12 @@ export function Footer() {
           <p className="label-mono text-muted-foreground">© {year} {site.name}</p>
         </div>
       </div>
-      {/* Wordmark fades out into the footer toward the bottom (opacity mask, no blur). */}
-      <div aria-hidden="true" className="-mb-[0.18em] select-none whitespace-nowrap px-(--spacing-margin) text-center [mask-image:linear-gradient(to_bottom,black_10%,transparent_92%)]">
-        <Wordmark className="text-[15.2vw] leading-[0.8]" />
+      {/* Blurred fade-out: a sharp copy fades out by mid-height while a blurred copy takes over and fades to nothing at the bottom. */}
+      <div aria-hidden="true" className="relative -mb-[0.18em] select-none whitespace-nowrap px-(--spacing-margin) text-center">
+        <Wordmark className="text-[15.2vw] leading-[0.8] [mask-image:linear-gradient(to_bottom,black_35%,transparent_70%)]" />
+        <div className="absolute inset-0 px-(--spacing-margin) blur-[10px] [mask-image:linear-gradient(to_bottom,transparent_35%,black_65%,transparent_100%)]">
+          <Wordmark className="text-[15.2vw] leading-[0.8]" />
+        </div>
       </div>
     </footer>
   );
