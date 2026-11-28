@@ -199,3 +199,4 @@
 2026-11-28 · rev/faq · Mesh "?": top margin = side margin (sits up beside the heading, not centred); the dot (below the last empty mask row) drawn in signal orange
 2026-11-28 · rev/cta · One closing CTA: footer's "Talk to the desk / Book a call" row hidden (body:has(#cta-band-title)) on pages that end with the orange band; band laid out headline (cols 1–7) | sentence + actions (cols 8–12) bottom-aligned, so no empty right half · user request
 2026-11-28 · rev/footer · Footer wordmark: soft blur rising from the bottom (backdrop-blur 6px over the lower 60%, masked to fade upward) · user request; blur is an exception to the no-blur rule
+2026-11-28 · rev/footer · Footer wordmark: blur replaced by a fade-out (opacity mask, solid to 10% → transparent at 92%) · user clarified: fade, not blur
