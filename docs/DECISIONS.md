@@ -201,3 +201,4 @@
 2026-11-28 · rev/footer · Footer wordmark: soft blur rising from the bottom (backdrop-blur 6px over the lower 60%, masked to fade upward) · user request; blur is an exception to the no-blur rule
 2026-11-28 · rev/footer · Footer wordmark: blur replaced by a fade-out (opacity mask, solid to 10% → transparent at 92%) · user clarified: fade, not blur
 2026-11-28 · rev/footer · Footer wordmark: blurred fade-out — sharp copy solid to 35% then fades by 70%; a 10px-blurred copy appears from 35%, peaks at 65%, fades to nothing at the bottom · user request (blur + fade)
+2026-11-28 · rev/footer · Footer wordmark reads "VORTEX ONE" (Wordmark split: 0.22em word space, size 13.6vw to keep the same width); blur removed, plain fade-out kept (black 10% → transparent 92%)
