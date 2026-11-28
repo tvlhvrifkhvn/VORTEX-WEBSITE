@@ -65,8 +65,10 @@ export function Footer() {
           <p className="label-mono text-muted-foreground">© {year} {site.name}</p>
         </div>
       </div>
-      <div aria-hidden="true" className="-mb-[0.18em] select-none whitespace-nowrap px-(--spacing-margin) text-center">
+      <div aria-hidden="true" className="relative -mb-[0.18em] select-none whitespace-nowrap px-(--spacing-margin) text-center">
         <Wordmark className="text-[15.2vw] leading-[0.8]" />
+        {/* Soft blur rising from the bottom edge: backdrop blur, masked so it fades out toward the top of the letters. */}
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 backdrop-blur-[6px] [mask-image:linear-gradient(to_top,black_15%,transparent)]" />
       </div>
     </footer>
   );
