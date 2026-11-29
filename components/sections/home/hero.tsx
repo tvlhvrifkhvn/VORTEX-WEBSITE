@@ -1,7 +1,7 @@
 import { hero } from "@/content/home";
 import { KineticHeadline } from "@/components/motion/kinetic-headline";
 import { Section } from "@/components/ui/section";
-import { MetaBlock, RotatedLabel } from "@/components/ui/labels";
+import { MetaBlock } from "@/components/ui/labels";
 import { ActionGroup } from "@/components/ui/action-group";
 import { Text } from "@/components/ui/text";
 import { Button } from "@/components/ui/button";
@@ -34,9 +34,9 @@ export function Hero() {
         <div className="col-span-4 flex flex-col md:col-span-8 lg:col-span-7 lg:row-start-1">
           <Text as="p" className="max-w-[52ch] text-lead text-muted-foreground">{hero.lead}</Text>
           <ActionGroup className="mt-(--space-header)">
-            <Button data-set-viewing="01" href={hero.ctas.agent.href} size="lg">{hero.ctas.agent.label}</Button>
-            <Button data-set-viewing="02" href={hero.ctas.contractor.href} size="lg" variant="secondary">{hero.ctas.contractor.label}</Button>
-            <Button href={hero.ctas.call.href} variant="text">{hero.ctas.call.label}</Button>
+            {/* Colours stay put on hover (no fill swap); only the arrow nudges. */}
+            <Button data-set-viewing="01" href={hero.ctas.agent.href} size="lg" className="before:hidden hover:text-primary-foreground focus-visible:text-primary-foreground">{hero.ctas.agent.label}</Button>
+            <Button data-set-viewing="02" href={hero.ctas.contractor.href} size="lg" variant="secondary" className="before:hidden hover:text-secondary-foreground focus-visible:text-secondary-foreground">{hero.ctas.contractor.label}</Button>
           </ActionGroup>
           <div className="mt-auto pt-(--space-header)">
             <div className="flex flex-col gap-(--space-tight) border-t border-border pt-3 xl:flex-row xl:items-baseline xl:justify-between xl:gap-x-(--space-inline)">
@@ -54,7 +54,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <RotatedLabel className="absolute top-12 right-3">{hero.rotated}</RotatedLabel>
     </Section>
   );
 }
