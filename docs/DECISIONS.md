@@ -210,3 +210,4 @@
 2026-11-29 · rev/services · /services header: PageHeader fit mode — label, one-line H1 "Everything on the desk." sized to the content width (width/9.65), one-line lead (shortened copy), all centred; bottom padding --space-header · user request
 2026-11-29 · rev/type · Kinetic headline lines get 0.22em bottom room (pulled back with −0.16em margin) so descenders (y, g, p) are no longer clipped by the line mask — fixes all page H1s incl. home
 2026-11-29 · rev/services · /services: title without full stop (fit 9.42), no label row in fit mode (breadcrumb names the page), tighter top; bento H2 on one line (SectionHeader oneLine), side lead removed · user request
+2026-11-29 · rev/services · /services core tiles (not add-ons): cursor MeshTrail in signal orange, thinner (0.35px), behind the text (isolate + -z-10); MeshTrail takes color (token name or CSS colour), lineWidth, className · user request

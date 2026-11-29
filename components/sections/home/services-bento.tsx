@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { servicesSection as s } from "@/content/home";
 import { addonServices, coreServices, services } from "@/content/services";
+import { MeshTrail } from "@/components/motion/mesh-trail";
 import { files } from "@/content/nav";
 import type { Service } from "@/content/types";
 import { Section } from "@/components/ui/section";
@@ -26,10 +27,12 @@ function TileLink({ svc, addon, fileAnchor }: { svc: Service; addon?: boolean; f
       <Link
         href={`${fileHref(svc.file)}#${svc.id}`}
         className={cn(
-          "group relative flex h-full flex-col gap-4 transition-colors duration-300 hover:bg-card focus-visible:bg-card",
+          "group relative isolate flex h-full flex-col gap-4 overflow-hidden transition-colors duration-300 hover:bg-card focus-visible:bg-card",
           addon ? "min-h-44 p-5" : svc.featured ? "min-h-72 p-6" : "min-h-56 p-6",
         )}
       >
+        {/* Core tiles: thin signal-orange cursor mesh behind the text (as on the home founder tile). */}
+        {!addon && <MeshTrail color="--color-signal" lineWidth={0.35} className="-z-10" />}
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-signal transition-transform duration-300 ease-out-expo group-hover:scale-x-100 group-focus-visible:scale-x-100" />
         <span className="flex items-center justify-between gap-4">
           <span className="label-mono tabular text-muted-foreground">{svc.index}</span>
