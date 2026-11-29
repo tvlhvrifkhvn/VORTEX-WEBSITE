@@ -202,3 +202,4 @@
 2026-11-28 · rev/footer · Footer wordmark: blur replaced by a fade-out (opacity mask, solid to 10% → transparent at 92%) · user clarified: fade, not blur
 2026-11-28 · rev/footer · Footer wordmark: blurred fade-out — sharp copy solid to 35% then fades by 70%; a 10px-blurred copy appears from 35%, peaks at 65%, fades to nothing at the bottom · user request (blur + fade)
 2026-11-28 · rev/footer · Footer wordmark reads "VORTEX ONE" (Wordmark split: 0.22em word space, size 13.6vw to keep the same width); blur removed, plain fade-out kept (black 10% → transparent 92%)
+2026-11-29 · rev/brand · Wordmark: "One" (and the "1" of the V1 monogram) in signal so VORTEX/ONE read as two words (header, mobile menu); footer giant wordmark stays white · logotype, exempt from the no-signal-text-on-paper rule (WCAG logo exception); user request
