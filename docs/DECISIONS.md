@@ -208,3 +208,5 @@
 2026-11-29 · rev/hero · Hero buttons centred between the lead and the status/price base line (flex-1 middle row): equal gap above and below at every width
 2026-11-29 · rev/nav · Desktop dropdown panels open with a blur-in (520ms, doubled on request: opacity 0→1, blur 6px→0, 4px drop), instant with motion off · user request; filter animation exception
 2026-11-29 · rev/services · /services header: PageHeader fit mode — label, one-line H1 "Everything on the desk." sized to the content width (width/9.65), one-line lead (shortened copy), all centred; bottom padding --space-header · user request
+2026-11-29 · rev/type · Kinetic headline lines get 0.22em bottom room (pulled back with −0.16em margin) so descenders (y, g, p) are no longer clipped by the line mask — fixes all page H1s incl. home
+2026-11-29 · rev/services · /services: title without full stop (fit 9.42), no label row in fit mode (breadcrumb names the page), tighter top; bento H2 on one line (SectionHeader oneLine), side lead removed · user request

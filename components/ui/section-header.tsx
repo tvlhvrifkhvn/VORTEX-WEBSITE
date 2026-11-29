@@ -19,19 +19,21 @@ interface SectionHeaderProps {
   title: string;
   lead?: string;
   layout?: "stacked" | "split";
+  /** H2 on one line across all 12 columns (≥1024). */
+  oneLine?: boolean;
   /** id for aria-labelledby on the parent section */
   id?: string;
   className?: string;
 }
 
 /** SectionRule → --space-header → H2 (+ lead) → --space-header → content. Stacked or split (§5.1). */
-export function SectionHeader({ label, meta, title, lead, layout = "stacked", id, className }: SectionHeaderProps) {
+export function SectionHeader({ label, meta, title, lead, layout = "stacked", oneLine, id, className }: SectionHeaderProps) {
   const split = layout === "split";
   return (
     <header className={cn("mb-(--space-header)", className)}>
       <SectionRule label={label} meta={meta} />
       <div className="grid-vx mt-(--space-header) items-end gap-y-(--space-block)">
-        <Text as="h2" id={id} className={cn("col-span-4 text-h2 font-semibold md:col-span-8", split ? "lg:col-span-7" : "lg:col-span-9")}>
+        <Text as="h2" id={id} className={cn("col-span-4 text-h2 font-semibold md:col-span-8", oneLine ? "lg:col-span-12 lg:whitespace-nowrap" : split ? "lg:col-span-7" : "lg:col-span-9")}>
           {title}
         </Text>
         {lead && (

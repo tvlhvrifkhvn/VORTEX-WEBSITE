@@ -57,7 +57,7 @@ export function ServicesBento({ label = s.label }: { label?: string } = {}) {
   ]);
   return (
     <Section theme="ink" aria-labelledby="services-title">
-      <SectionHeader id="services-title" label={label} meta={`${services.length} items`} title={s.title(coreServices.length)} lead={s.lead} layout="split" />
+      <SectionHeader id="services-title" label={label} meta={`${services.length} items`} title={s.title(coreServices.length)} oneLine />
       <p id="file-01" className="label-mono mb-4 flex justify-between gap-4">
         {s.coreLabel}
         <span className="text-muted-foreground">{coreServices.length} items</span>

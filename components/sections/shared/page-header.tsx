@@ -23,8 +23,8 @@ export function PageHeader({ label, lines, lead, image, crumb, children, fit }: 
     return (
       <Section aria-labelledby="page-title" className="pt-6 pb-(--space-header) lg:pt-8">
         <Breadcrumb items={[{ label: crumb }]} />
-        <div className="mt-(--space-header) flex flex-col items-center gap-(--space-block) text-center">
-          <p className="label-mono">{label}</p>
+        {/* Fit mode: no label row (the breadcrumb already names the page). */}
+        <div className="mt-(--space-block) flex flex-col items-center gap-(--space-block) text-center">
           <div id="page-title" style={{ "--fit": fit } as React.CSSProperties} className="w-full">
             <KineticHeadline lines={lines} className="text-[length:calc(min(100vw-2*var(--spacing-margin),82rem)/var(--fit))] leading-[0.9] font-semibold tracking-[-0.045em] whitespace-nowrap" />
           </div>

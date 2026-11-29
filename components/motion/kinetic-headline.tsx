@@ -13,7 +13,7 @@ export function KineticHeadline({ lines, as: Tag = "h1", className, lineClasses 
   return (
     <Tag className={className}>
       {lines.map((line, i) => (
-        <span key={i} className={`kinetic-line block overflow-hidden pb-[0.06em] ${lineClasses?.[i] ?? ""}`}>
+        <span key={i} className={`kinetic-line -mb-[0.16em] block overflow-hidden pb-[0.22em] ${lineClasses?.[i] ?? ""}`}>
           <span className="block animate-kinetic-in" style={{ animationDelay: `${120 + i * 80}ms` }}>
             {line}
           </span>

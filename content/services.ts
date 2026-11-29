@@ -37,7 +37,7 @@ export const servicesPage = {
   },
   crumb: "All services",
   label: "All services",
-  /* One centred line, sized to the content width (PageHeader fit; "Everything on the desk." = 9.56em). */
-  lines: ["Everything on the desk."],
+  /* One centred line, sized to the content width (PageHeader fit; "Everything on the desk" = 9.33em). */
+  lines: ["Everything on the desk"],
   lead: "Core jobs across two files, plus add-ons for File 01 clients. Each links to its full scope.",
 };

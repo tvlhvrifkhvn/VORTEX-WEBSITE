@@ -11,7 +11,7 @@ export const metadata = pageMetadata(p.meta);
 export default function ServicesPage() {
   return (
     <>
-      <PageHeader crumb={p.crumb} label={p.label} lines={p.lines} lead={p.lead} fit={9.65} />
+      <PageHeader crumb={p.crumb} label={p.label} lines={p.lines} lead={p.lead} fit={9.42} />
       <ServicesBento />
       <CtaBand {...ctaBand} />
     </>
