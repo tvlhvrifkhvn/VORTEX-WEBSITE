@@ -157,7 +157,7 @@ export function DesktopNav() {
               <ScrambleText>{navGroups[g].label.toUpperCase()}</ScrambleText>
               <span aria-hidden="true" className={cn("font-sans transition-transform duration-150", open === g && "rotate-180")}>↓</span>
             </button>
-            <div id={`panel-${g}`} hidden={open !== g} data-theme="ink" className="absolute inset-x-0 top-full border-b border-border">
+            <div id={`panel-${g}`} hidden={open !== g} data-theme="ink" className="absolute inset-x-0 top-full animate-blur-in border-b border-border">
               <div className="container-vx py-10">
                 {g === "files" ? <FilesPanel close={close} /> : <ListPanel items={navGroups[g].items} close={close} />}
               </div>
