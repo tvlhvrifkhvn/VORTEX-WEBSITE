@@ -226,7 +226,7 @@
   --animate-kinetic-in: kinetic-in 900ms var(--ease-out-expo) both;
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
   --animate-blink: blink 1s steps(1, end) infinite;
-  --animate-blur-in: blur-in 260ms var(--ease-out-expo) both; /* nav dropdowns: a brief, minor blur as they open */
+  --animate-blur-in: blur-in 520ms var(--ease-out-expo) both; /* nav dropdowns: a brief, minor blur as they open */
   @keyframes blur-in { from { opacity: 0; filter: blur(6px); transform: translateY(-4px); } to { opacity: 1; filter: blur(0); transform: none; } }
   --animate-content-in: content-in 300ms var(--ease-out-expo) both;
   --animate-content-out: content-out 150ms ease-in both;

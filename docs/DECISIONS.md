@@ -206,4 +206,4 @@
 2026-11-29 · rev/hero · Hero: file buttons keep their colours on hover (no fill swap, arrow nudge only); "Book a 15-minute call" link removed (header has Book a call); vertical rotated label removed; section index turned off (features.sectionIndex=false) · user request
 2026-11-29 · rev/hero · Hero index row justified (grid 1fr auto 1fr ≥768): first flush left, middle exactly centred, last flush right on the content edge · user request
 2026-11-29 · rev/hero · Hero buttons centred between the lead and the status/price base line (flex-1 middle row): equal gap above and below at every width
-2026-11-29 · rev/nav · Desktop dropdown panels open with a brief blur-in (260ms: opacity 0→1, blur 6px→0, 4px drop), instant with motion off · user request; filter animation exception
+2026-11-29 · rev/nav · Desktop dropdown panels open with a blur-in (520ms, doubled on request: opacity 0→1, blur 6px→0, 4px drop), instant with motion off · user request; filter animation exception
