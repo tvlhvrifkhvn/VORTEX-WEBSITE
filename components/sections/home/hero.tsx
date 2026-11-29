@@ -17,9 +17,10 @@ export function Hero() {
   const prices = (["01", "02"] as const).flatMap((f) => stripText(f) ?? []);
   return (
     <Section aria-labelledby="hero-title" className="relative pt-8 pb-(--space-header) lg:pt-12">
-      <div className="grid-vx gap-y-(--space-tight)">
+      {/* Index row justified to the content edges: first flush left, middle centred, last flush right. */}
+      <div className="grid gap-y-(--space-tight) md:grid-cols-[1fr_auto_1fr] md:gap-x-(--spacing-gutter)">
         {hero.meta.map((m) => (
-          <div key={m.title} data-claim={"claim" in m ? "" : undefined} className="col-span-4 md:col-span-4 lg:col-span-4 lg:last:col-span-3 lg:last:col-start-10">
+          <div key={m.title} data-claim={"claim" in m ? "" : undefined} className="md:[&:nth-child(2)]:text-center md:last:justify-self-end md:last:text-right">
             <MetaBlock title={m.title} line={m.line} className="[&>span:last-child]:hidden md:[&>span:last-child]:block" />
           </div>
         ))}
