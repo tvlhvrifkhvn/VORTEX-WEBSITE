@@ -292,6 +292,8 @@ html:not([data-motion="on"]) .fx-move { translate: none !important; scale: none 
 
 /* One closing call to action: when a page ends with the orange CTA band, the footer drops its own "Talk to the desk" row. */
 body:has(#cta-band-title) .footer-cta { display: none; }
+/* The closing block shows the next page itself; the stand-alone pager would repeat it. */
+body:has(#cta-band-title) [data-pager] { display: none; }
 
 /* Visitor mode (features.visitorMode): <html data-viewing="01|02"> is set before paint by the boot script. */
 .vx-cta-01, .vx-cta-02 { visibility: hidden; }

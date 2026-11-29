@@ -63,6 +63,7 @@ export const viewing = {
 
 /* Next-page pager at the end of inner pages (above the footer). Order lives here. */
 export const pager: Record<string, { label: string; title: string; href: string }> = {
+  "/": { label: "Next", title: "All services", href: "/services" }, // right half of the home closing block
   "/real-estate-va": { label: "Next file", title: "02 Insurance Supplementing", href: "/insurance-supplementing" },
   "/insurance-supplementing": { label: "Next", title: "Pricing", href: "/pricing" },
   "/pricing": { label: "Next", title: "Savings calculator", href: "/savings-calculator" },
