@@ -205,3 +205,4 @@
 2026-11-29 · rev/brand · Wordmark: "One" (and the "1" of the V1 monogram) in signal so VORTEX/ONE read as two words (header, mobile menu); footer giant wordmark stays white · logotype, exempt from the no-signal-text-on-paper rule (WCAG logo exception); user request
 2026-11-29 · rev/hero · Hero: file buttons keep their colours on hover (no fill swap, arrow nudge only); "Book a 15-minute call" link removed (header has Book a call); vertical rotated label removed; section index turned off (features.sectionIndex=false) · user request
 2026-11-29 · rev/hero · Hero index row justified (grid 1fr auto 1fr ≥768): first flush left, middle exactly centred, last flush right on the content edge · user request
+2026-11-29 · rev/hero · Hero buttons centred between the lead and the status/price base line (flex-1 middle row): equal gap above and below at every width
