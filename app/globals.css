@@ -226,6 +226,8 @@
   --animate-kinetic-in: kinetic-in 900ms var(--ease-out-expo) both;
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
   --animate-blink: blink 1s steps(1, end) infinite;
+  --animate-blur-in: blur-in 520ms var(--ease-out-expo) both; /* nav dropdowns: a brief, minor blur as they open */
+  @keyframes blur-in { from { opacity: 0; filter: blur(6px); transform: translateY(-4px); } to { opacity: 1; filter: blur(0); transform: none; } }
   --animate-content-in: content-in 300ms var(--ease-out-expo) both;
   --animate-content-out: content-out 150ms ease-in both;
   --animate-overlay-in: fade-in 300ms var(--ease-out-expo) both;
@@ -287,6 +289,11 @@ html[data-motion="on"] .blur-reveal { transition: filter 1200ms var(--ease-out-e
 html[data-motion="on"] .blur-reveal:not([data-shown]) { filter: blur(14px); opacity: 0; }
 /* Hover/focus movement (panel image shift, block slide): none unless motion is on. */
 html:not([data-motion="on"]) .fx-move { translate: none !important; scale: none !important; transform: none !important; }
+
+/* One closing call to action: when a page ends with the orange CTA band, the footer drops its own "Talk to the desk" row. */
+body:has(#cta-band-title) .footer-cta { display: none; }
+/* The closing block shows the next page itself; the stand-alone pager would repeat it. */
+body:has(#cta-band-title) [data-pager] { display: none; }
 
 /* Visitor mode (features.visitorMode): <html data-viewing="01|02"> is set before paint by the boot script. */
 .vx-cta-01, .vx-cta-02 { visibility: hidden; }

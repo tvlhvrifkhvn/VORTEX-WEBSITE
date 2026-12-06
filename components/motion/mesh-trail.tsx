@@ -10,7 +10,8 @@ const DECAY = 0.93; // per frame: the trail fades behind the cursor
 /* Cursor mesh (tile E, user request): a hairline ink wireframe appears around the pointer, bulges toward
    the viewer like a 3D surface, and fades out behind it. Canvas behind the tile text, pointer-events none.
    Fine pointers + motion on only; touch and motion-off show the plain tile. Decorative. */
-export function MeshTrail() {
+/** `color`: a CSS colour or a token name like "--color-signal" for the mesh (default: the tile's text colour); `lineWidth` in px. */
+export function MeshTrail({ color, lineWidth = 0.5, className }: { color?: string; lineWidth?: number; className?: string } = {}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const { enabled } = useMotion();
 
@@ -46,8 +47,9 @@ export function MeshTrail() {
         heat[n] *= DECAY;
         if (heat[n] > 0.02) live = true;
       }
-      ctx.strokeStyle = getComputedStyle(host).color;
-      ctx.lineWidth = 0.5;
+      const c = color?.startsWith("--") ? getComputedStyle(document.documentElement).getPropertyValue(color).trim() : color;
+      ctx.strokeStyle = ctx.fillStyle = c || getComputedStyle(host).color;
+      ctx.lineWidth = lineWidth;
       for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
         const k = heat[j * cols + i];
         if (k < 0.03) continue;
@@ -80,7 +82,7 @@ export function MeshTrail() {
       host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerleave", leave);
     };
-  }, [enabled]);
+  }, [enabled, color, lineWidth]);
 
-  return <canvas ref={canvas} aria-hidden="true" className="pointer-events-none absolute inset-0 size-full" />;
+  return <canvas ref={canvas} aria-hidden="true" className={`pointer-events-none absolute inset-0 size-full ${className ?? ""}`} />;
 }

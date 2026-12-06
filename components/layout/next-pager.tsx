@@ -12,7 +12,7 @@ export function NextPager() {
   const next = pager[path];
   if (!site.features.nextPager || !next) return null;
   return (
-    <nav aria-label={next.label} data-theme="paper" className="border-t border-border">
+    <nav aria-label={next.label} data-theme="paper" data-pager="" className="border-t border-border">
       <Link href={next.href} className="group container-vx flex flex-col gap-4 py-[calc(var(--spacing-section)/2)] hover:bg-card">
         <span className="label-mono flex items-center gap-2">
           {next.label} <span aria-hidden="true" className="font-sans">→</span>

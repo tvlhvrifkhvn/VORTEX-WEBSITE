@@ -37,6 +37,6 @@ export const site = {
     mobileActionBar: true,
     nextPager: true,
     backToTop: true,
-    sectionIndex: true,
+    sectionIndex: false, // removed from home on request (2026-11-29)
   },
 } as const;

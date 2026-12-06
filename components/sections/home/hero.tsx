@@ -1,7 +1,7 @@
 import { hero } from "@/content/home";
 import { KineticHeadline } from "@/components/motion/kinetic-headline";
 import { Section } from "@/components/ui/section";
-import { MetaBlock, RotatedLabel } from "@/components/ui/labels";
+import { MetaBlock } from "@/components/ui/labels";
 import { ActionGroup } from "@/components/ui/action-group";
 import { Text } from "@/components/ui/text";
 import { Button } from "@/components/ui/button";
@@ -17,9 +17,10 @@ export function Hero() {
   const prices = (["01", "02"] as const).flatMap((f) => stripText(f) ?? []);
   return (
     <Section aria-labelledby="hero-title" className="relative pt-8 pb-(--space-header) lg:pt-12">
-      <div className="grid-vx gap-y-(--space-tight)">
+      {/* Index row justified to the content edges: first flush left, middle centred, last flush right. */}
+      <div className="grid gap-y-(--space-tight) md:grid-cols-[1fr_auto_1fr] md:gap-x-(--spacing-gutter)">
         {hero.meta.map((m) => (
-          <div key={m.title} data-claim={"claim" in m ? "" : undefined} className="col-span-4 md:col-span-4 lg:col-span-4 lg:last:col-span-3 lg:last:col-start-10">
+          <div key={m.title} data-claim={"claim" in m ? "" : undefined} className="md:[&:nth-child(2)]:text-center md:last:justify-self-end md:last:text-right">
             <MetaBlock title={m.title} line={m.line} className="[&>span:last-child]:hidden md:[&>span:last-child]:block" />
           </div>
         ))}
@@ -33,12 +34,15 @@ export function Hero() {
         <ImageFrame slot="hero-object" block="left" square priority sizes="(min-width: 1024px) 22vw, 100vw" className="col-span-4 md:col-span-4 lg:col-span-3 lg:col-start-10 lg:row-start-1" />
         <div className="col-span-4 flex flex-col md:col-span-8 lg:col-span-7 lg:row-start-1">
           <Text as="p" className="max-w-[52ch] text-lead text-muted-foreground">{hero.lead}</Text>
-          <ActionGroup className="mt-(--space-header)">
-            <Button data-set-viewing="01" href={hero.ctas.agent.href} size="lg">{hero.ctas.agent.label}</Button>
-            <Button data-set-viewing="02" href={hero.ctas.contractor.href} size="lg" variant="secondary">{hero.ctas.contractor.label}</Button>
-            <Button href={hero.ctas.call.href} variant="text">{hero.ctas.call.label}</Button>
+          {/* Buttons centred between the lead and the base line: equal gap above and below. */}
+          <div className="flex flex-1 flex-col justify-center py-(--space-header)">
+          <ActionGroup>
+            {/* Colours stay put on hover (no fill swap); only the arrow nudges. */}
+            <Button data-set-viewing="01" href={hero.ctas.agent.href} size="lg" className="before:hidden hover:text-primary-foreground focus-visible:text-primary-foreground">{hero.ctas.agent.label}</Button>
+            <Button data-set-viewing="02" href={hero.ctas.contractor.href} size="lg" variant="secondary" className="before:hidden hover:text-secondary-foreground focus-visible:text-secondary-foreground">{hero.ctas.contractor.label}</Button>
           </ActionGroup>
-          <div className="mt-auto pt-(--space-header)">
+          </div>
+          <div>
             <div className="flex flex-col gap-(--space-tight) border-t border-border pt-3 xl:flex-row xl:items-baseline xl:justify-between xl:gap-x-(--space-inline)">
               <div data-claim="" className="w-fit">
                 <DeskStatus labels={hero.desk} />
@@ -54,7 +58,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <RotatedLabel className="absolute top-12 right-3">{hero.rotated}</RotatedLabel>
     </Section>
   );
 }

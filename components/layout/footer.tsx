@@ -16,7 +16,8 @@ export function Footer() {
   return (
     <footer data-theme="ink" className="overflow-hidden pt-(--spacing-section)">
       <div className="container-vx">
-        <div className="flex flex-col items-start justify-between gap-8 border-b border-border pb-12 md:flex-row md:items-end">
+        {/* Hidden by CSS on pages that already end with the orange CTA band (same message, same button). */}
+        <div className="footer-cta flex flex-col items-start justify-between gap-8 border-b border-border pb-12 md:flex-row md:items-end">
           <p className="text-h2 font-semibold">{footer.title}</p>
           <Button href={footer.cta.href} size="lg">{footer.cta.label}</Button>
         </div>
@@ -64,8 +65,9 @@ export function Footer() {
           <p className="label-mono text-muted-foreground">© {year} {site.name}</p>
         </div>
       </div>
-      <div aria-hidden="true" className="-mb-[0.18em] select-none whitespace-nowrap px-(--spacing-margin) text-center">
-        <Wordmark className="text-[15.2vw] leading-[0.8]" />
+      {/* Giant "VORTEX ONE" fading out toward the bottom (opacity mask only, no blur). */}
+      <div aria-hidden="true" className="-mb-[0.18em] select-none whitespace-nowrap px-(--spacing-margin) text-center [mask-image:linear-gradient(to_bottom,black_10%,transparent_92%)]">
+        <Wordmark split className="text-[13.6vw] leading-[0.8]" />
       </div>
     </footer>
   );
